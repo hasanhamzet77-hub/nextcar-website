@@ -22,8 +22,7 @@
   .container{max-width:1100px;margin:0 auto;padding:0 20px}
   header{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1100px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:10px;font-style:italic;font-weight:800;font-size:1.5rem;letter-spacing:1px;color:var(--yellow)}
-  .brand svg{height:34px;width:auto}
+  .brand img{height:44px;width:auto;display:block}
   nav ul{display:flex;gap:26px;list-style:none;align-items:center}
   nav a{color:var(--white);font-size:.95rem;font-weight:500;transition:color .2s}
   nav a:hover{color:var(--yellow)}
@@ -47,8 +46,6 @@
   h2{font-size:2rem;font-weight:800;margin-bottom:12px}
   h2 span.hl{color:var(--yellow)}
   .section-sub{color:var(--grey);margin-bottom:40px;max-width:640px}
-
-  /* ===== Carousel ===== */
   .stock{background:var(--dark);text-align:center}
   .carousel{position:relative;max-width:780px;margin:30px auto 24px}
   .slide{display:none;align-items:stretch;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;animation:fadeIn .6s ease}
@@ -63,7 +60,7 @@
   .chip{background:#262626;border:1px solid var(--line);border-radius:14px;padding:3px 12px;font-size:.8rem;color:var(--grey)}
   .chip.gar{border-color:var(--yellow);color:var(--yellow)}
   .slide .more{font-size:.9rem;font-weight:600}
-  .car-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.7);border:1px solid var(--line);color:var(--white);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background .2s}
+  .car-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.7);border:1px solid var(--line);color:var(--white);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:background .2s;z-index:2}
   .car-nav:hover{background:var(--yellow);color:var(--black)}
   .car-nav.prev{left:-14px}
   .car-nav.next{right:-14px}
@@ -76,7 +73,6 @@
     .car-nav.prev{left:4px}
     .car-nav.next{right:4px}
   }
-
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;transition:border-color .2s,transform .2s}
   .card:hover{border-color:var(--yellow);transform:translateY(-3px)}
@@ -114,8 +110,7 @@
 <header>
   <div class="nav">
     <div class="brand">
-      <img src="logo.png" alt="NextCar" style="height:44px;width:auto"
-           onerror="this.outerHTML='<span style=\'color:var(--yellow);font-style:italic;font-weight:800\'>NEXTCAR</span>'">
+      <img src="logo.png" alt="NextCar">
     </div>
     <nav>
       <button class="burger" onclick="document.querySelector('nav ul').classList.toggle('open')">☰</button>
@@ -135,30 +130,8 @@
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
 <div class="hero">
-  <img class="logo-img" src="logo.png" alt="NextCar Logo"
-       onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='inline'">
-  <svg id="logo-fallback" class="logo-img" style="display:none" viewBox="0 0 1000 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NextCar Logo">
-  <g stroke="#e8e8e8" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- caroserie -->
-    <path d="M150,196 L176,188 C163,196 160,205 172,208 L157,213 C149,221 152,231 164,233 L198,239
-             C206,216 226,203 251,203 C276,203 295,216 303,239
-             L334,243 C424,251 540,251 594,247
-             C601,224 621,210 646,210 C671,210 690,222 697,245
-             L740,239 L804,225 C834,217 851,207 857,197
-             C837,193 799,187 759,179
-             C699,132 619,110 539,112
-             C469,114 419,132 379,159
-             C299,167 219,181 176,188" />
-    <!-- plafon si geamuri -->
-    <path d="M399,157 C439,130 499,118 549,120 C609,124 667,144 714,173 L647,167 C589,142 499,138 447,159 Z" />
-    <!-- linii laterale -->
-    <path d="M379,197 C459,185 559,185 639,199" />
-    <path d="M419,217 C489,207 559,207 619,217" />
-  </g>
-  <text x="500" y="356" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="96" font-style="italic" font-weight="900" fill="#f5d800" letter-spacing="6">NEXTCAR</text>
-  </svg>
+  <img class="logo-img" src="logo.png" alt="NextCar Logo">
   <p class="tagline">
     <span data-de>Geprüfte Gebrauchtwagen mit 12 Monaten Garantie – fair, transparent und mit Finanzierung ab 42 € im Monat.</span>
     <span data-en>Inspected used cars with 12-month warranty – fair, transparent, with financing from €42 per month.</span>
@@ -173,7 +146,6 @@
   </div>
 </div>
 
-<!-- ===== BADGES ===== -->
 <div class="badges">
   <div class="badge"><div class="big">12</div><div class="small"><span data-de>Monate Garantie</span><span data-en>Months warranty</span></div></div>
   <div class="badge"><div class="big">✓</div><div class="small"><span data-de>Unfallfreie Fahrzeuge</span><span data-en>Accident-free vehicles</span></div></div>
@@ -181,7 +153,6 @@
   <div class="badge"><div class="big">🤝</div><div class="small"><span data-de>Inzahlungnahme möglich</span><span data-en>Trade-in possible</span></div></div>
 </div>
 
-<!-- ===== VEHICLES / CAROUSEL ===== -->
 <section id="fahrzeuge" class="stock">
   <div class="container">
     <h2><span data-de>Unsere <span class="hl">Fahrzeuge</span></span><span data-en>Our <span class="hl">vehicles</span></span></h2>
@@ -200,7 +171,6 @@
   </div>
 </section>
 
-<!-- ===== SERVICES ===== -->
 <section id="leistungen">
   <div class="container">
     <h2><span data-de>Unsere <span class="hl">Leistungen</span></span><span data-en>Our <span class="hl">services</span></span></h2>
@@ -237,7 +207,6 @@
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
 <section id="ueber-uns" style="background:var(--dark)">
   <div class="container about-flex">
     <div>
@@ -254,13 +223,11 @@
       </ul>
     </div>
     <div style="text-align:center">
-      <img src="logo.png" alt="NextCar" style="width:100%;max-width:360px;background:#000;border:1px solid var(--line);border-radius:12px"
-           onerror="this.style.display='none'">
+      <img src="logo.png" alt="NextCar" style="width:100%;max-width:360px;background:#000;border:1px solid var(--line);border-radius:12px">
     </div>
   </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
 <section id="kontakt">
   <div class="container">
     <h2><span data-de><span class="hl">Kontakt</span> &amp; Anfahrt</span><span data-en><span class="hl">Contact</span> &amp; directions</span></h2>
@@ -285,7 +252,7 @@
       </div>
       <div class="contact-card">
         <h3><span data-de>Öffnungszeiten</span><span data-en>Opening hours</span></h3>
-        <p><span data-de>Mo–Fr: [09:00 – 18:00]<br>Sa: [10:00 – 14:00]<br>So: geschlossen</span><span data-en>Mon–Fri: [09:00 – 18:00]<br>Sat: [10:00 – 14:00]<br>Sun: closed</span></p>
+        <p><span data-de>Mo–Fr: 09:00 – 18:00<br>Sa: 10:00 – 14:00<br>So: geschlossen</span><span data-en>Mon–Fri: 09:00 – 18:00<br>Sat: 10:00 – 14:00<br>Sun: closed</span></p>
       </div>
     </div>
   </div>
@@ -294,13 +261,12 @@
 <footer>
   <p>© 2026 NextCar · Jeddeloher Damm 25A, 26188 Edewecht ·
     <a href="https://home.mobile.de/NEXTCAREDEWECHT" target="_blank" rel="noopener">mobile.de</a> ·
-    <a href="#">Impressum</a> ·
-    <a href="#"><span data-de>Datenschutz</span><span data-en>Privacy</span></a>
+    <a href="impressum.html">Impressum</a> ·
+    <a href="datenschutz.html"><span data-de>Datenschutz</span><span data-en>Privacy</span></a>
   </p>
 </footer>
 
 <script>
-/* ===== Language ===== */
 function setLang(l){
   document.documentElement.classList.toggle('en', l==='en');
   document.documentElement.lang = l;
@@ -309,7 +275,6 @@ function setLang(l){
   try{localStorage.setItem('nextcar-lang', l);}catch(e){}
 }
 
-/* ===== Carousel data (aus mobile.de – bei Bestandsänderung hier aktualisieren) ===== */
 var CARS = [
   {name:'Volkswagen Touran Life BMT', price:'8.990 €', ez:'08/2013', km:'105.000 km', ps:'105 PS', fuel:{de:'Benzin',en:'Petrol'}, gar:true,
    img:'https://img.classistatic.de/api/v1/mo-prod/images/fd/fdf43d03-999f-4b49-95de-e094df0996f3?rule=mo-640', id:'459071202'},
